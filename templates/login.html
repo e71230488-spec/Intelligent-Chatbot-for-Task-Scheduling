@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Esha Rani" />
+  <title>Sign In | {{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="auth-split-shell row g-0">
+    <!-- Left Editorial Showcase -->
+    <section class="col-lg-6 auth-editorial-pane d-none d-lg-flex flex-column justify-content-between p-5">
+      <div class="d-flex align-items-center gap-2">
+        <span class="im-logo-mark im-logo-mark-lg" aria-hidden="true">
+          <i class="bi bi-stars fs-5"></i>
+        </span>
+        <div>
+          <div class="fw-bold text-white" style="font-size: 1.05rem;">{{ app_name }}</div>
+          <div class="im-mono" style="font-size: 11px; color: #22D3EE;">INTELLIGENT PERSONAL ASSISTANT</div>
+        </div>
+      </div>
+
+      <div class="my-auto py-4" style="max-width: 510px;">
+        <div class="auth-hero-panel mb-4">
+          <div class="im-mono mb-2" style="font-size: 11.5px; color: #22D3EE;">
+            MIDNIGHT PRODUCTIVITY SUITE
+          </div>
+          <h1 class="h3 fw-bold text-white mb-2">
+            AI Chat, Smart Work Scheduling &amp; Study Intelligence in One Workspace.
+          </h1>
+          <p class="small mb-0" style="color: #CBD5E1;">
+            Manage deadlines with visual calendars, talk hands-free with real-time voice barge-in,
+            and simplify any study document into revision points.
+          </p>
+        </div>
+
+        <div>
+          <div class="auth-feature-row">
+            <div class="fw-semibold small text-white mb-1">
+              <i class="bi bi-chat-dots me-1" style="color: #22D3EE;"></i>Conversational AI &amp; Voice Call
+            </div>
+            <div class="small" style="color: #94A3B8;">
+              Sub-second streaming chat with hands-free face-to-face voice dialogue and interruption.
+            </div>
+          </div>
+          <div class="auth-feature-row">
+            <div class="fw-semibold small text-white mb-1">
+              <i class="bi bi-calendar3 me-1" style="color: #22D3EE;"></i>Work Scheduler, Calendar &amp; Alarms
+            </div>
+            <div class="small" style="color: #94A3B8;">
+              Daily, weekly, and monthly views with priority indicators and due-time alarm alerts.
+            </div>
+          </div>
+          <div class="auth-feature-row">
+            <div class="fw-semibold small text-white mb-1">
+              <i class="bi bi-file-earmark-richtext me-1" style="color: #22D3EE;"></i>Multi-Format Study Simplifier (RAG)
+            </div>
+            <div class="small" style="color: #94A3B8;">
+              Upload PDF, PPTX, DOCX, CSV, or Markdown notes for instant bullet points and quizzes.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between small" style="color: #94A3B8;">
+        <span>Created &amp; Engineered by <strong class="text-white">Esha Rani</strong></span>
+        <span class="im-mono" style="font-size: 12px; color: #22D3EE;">v2.0</span>
+      </div>
+    </section>
+
+    <!-- Right Authentication Column -->
+    <section class="col-12 col-lg-6 d-flex flex-column justify-content-between p-4 p-md-5 position-relative">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex d-lg-none align-items-center gap-2">
+          <span class="im-logo-mark" aria-hidden="true"><i class="bi bi-stars"></i></span>
+          <span class="fw-semibold im-heading">{{ app_name }}</span>
+        </div>
+        <div class="ms-auto">
+          <button
+            id="themeToggleBtn"
+            class="im-btn-outline"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <i class="bi bi-sun" id="themeIcon"></i>
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mx-auto w-100 my-auto py-4" style="max-width: 410px;">
+        <div class="mb-4">
+          <h2 class="h4 fw-bold im-heading mb-1">Welcome to {{ app_name }}</h2>
+          <p class="text-secondary small mb-0">
+            Sign in to your dashboard or create a new account.
+          </p>
+        </div>
+
+        <div class="auth-card-minimal p-4">
+          <ul class="nav auth-tabs-segmented mb-4" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active w-100"
+                id="login-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#login-pane"
+                type="button"
+                role="tab"
+              >
+                Sign In
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link w-100"
+                id="register-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#register-pane"
+                type="button"
+                role="tab"
+              >
+                Create Account
+              </button>
+            </li>
+          </ul>
+
+          <div id="authAlert" class="alert d-none py-2 small" role="alert"></div>
+
+          <div class="tab-content">
+            <!-- Login Pane -->
+            <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="loginUsername" class="form-label small fw-medium">Username or Email</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="loginUsername"
+                    placeholder="Enter username or email"
+                    required
+                  />
+                  <div class="invalid-feedback">Please enter your username or email.</div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="loginPassword" class="form-label small fw-medium">Password</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    minlength="6"
+                    required
+                  />
+                  <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary w-100 py-2">
+                  <span class="btn-text">Sign In</span>
+                  <span class="spinner-border spinner-border-sm d-none ms-1" role="status"></span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Register Pane -->
+            <div class="tab-pane fade" id="register-pane" role="tabpanel">
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label for="regUsername" class="form-label small fw-medium">Username</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="regUsername"
+                    placeholder="e.g. Esha Rani"
+                    pattern="[a-zA-Z0-9_ .\-]{3,50}"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    3–50 characters (letters, numbers, spaces, underscore, dot, hyphen).
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="regFullName" class="form-label small fw-medium">Full Name (Optional)</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="regFullName"
+                    placeholder="e.g. Esha Rani"
+                    maxlength="100"
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="regEmail" class="form-label small fw-medium">Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="regEmail"
+                    placeholder="you@university.edu"
+                    required
+                  />
+                  <div class="invalid-feedback">Please provide a valid email address.</div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="regPassword" class="form-label small fw-medium">Password</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="regPassword"
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    required
+                  />
+                  <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn" class="btn btn-primary w-100 py-2">
+                  <span class="btn-text">Create Account</span>
+                  <span class="spinner-border spinner-border-sm d-none ms-1" role="status"></span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-secondary small d-lg-none">
+        Engineered by <strong class="text-body">Esha Rani</strong>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const TOKEN_KEY = "intellimate_token";
+      const THEME_KEY = "intellimate_theme_v3";
+
+      if (localStorage.getItem(TOKEN_KEY)) {
+        window.location.href = "/";
+        return;
+      }
+
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-bs-theme", theme);
+        localStorage.setItem(THEME_KEY, theme);
+        if (theme === "dark") {
+          themeIcon.className = "bi bi-sun";
+          themeLabel.textContent = "Light";
+        } else {
+          themeIcon.className = "bi bi-moon";
+          themeLabel.textContent = "Dark";
+        }
+      }
+
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      themeBtn.addEventListener("click", () => {
+        const next = htmlEl.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      const alertBox = document.getElementById("authAlert");
+      function formatErrorMessage(detail, fallback) {
+        if (!detail) return fallback;
+        if (typeof detail === "string") return detail;
+        if (Array.isArray(detail)) {
+          return detail
+            .map((err) => {
+              const field = Array.isArray(err.loc) ? err.loc[err.loc.length - 1] : "";
+              const msg = err.msg || "Invalid value";
+              return field && field !== "body" ? `${field}: ${msg}` : msg;
+            })
+            .join(" | ");
+        }
+        return fallback;
+      }
+
+      function showAlert(message, type = "danger") {
+        alertBox.className = `alert alert-${type} py-2 small`;
+        alertBox.textContent = formatErrorMessage(message, "Request failed.");
+        alertBox.classList.remove("d-none");
+      }
+
+      function setLoading(btn, isLoading) {
+        btn.disabled = isLoading;
+        btn.querySelector(".spinner-border").classList.toggle("d-none", !isLoading);
+      }
+
+      const loginForm = document.getElementById("loginForm");
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.classList.add("d-none");
+        if (!loginForm.checkValidity()) {
+          loginForm.classList.add("was-validated");
+          return;
+        }
+
+        const btn = document.getElementById("loginSubmitBtn");
+        setLoading(btn, true);
+        try {
+          const body = new URLSearchParams({
+            username: document.getElementById("loginUsername").value.trim(),
+            password: document.getElementById("loginPassword").value,
+          });
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body,
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showAlert(data.detail || "Invalid credentials.");
+            return;
+          }
+          localStorage.setItem(TOKEN_KEY, data.access_token);
+          window.location.href = "/";
+        } catch (err) {
+          showAlert("Network error. Please verify the server is running.");
+        } finally {
+          setLoading(btn, false);
+        }
+      });
+
+      const registerForm = document.getElementById("registerForm");
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.classList.add("d-none");
+        if (!registerForm.checkValidity()) {
+          registerForm.classList.add("was-validated");
+          return;
+        }
+
+        const btn = document.getElementById("registerSubmitBtn");
+        setLoading(btn, true);
+        const username = document.getElementById("regUsername").value.trim();
+        const password = document.getElementById("regPassword").value;
+        try {
+          const res = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username,
+              full_name: document.getElementById("regFullName").value.trim() || null,
+              email: document.getElementById("regEmail").value.trim(),
+              password,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showAlert(data.detail || "Registration failed.");
+            return;
+          }
+
+          const loginBody = new URLSearchParams({ username, password });
+          const loginRes = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: loginBody,
+          });
+          const loginData = await loginRes.json();
+          if (loginRes.ok && loginData.access_token) {
+            localStorage.setItem(TOKEN_KEY, loginData.access_token);
+            window.location.href = "/";
+          } else {
+            showAlert("Account created! Please sign in.", "success");
+            document.getElementById("login-tab").click();
+          }
+        } catch (err) {
+          showAlert("Network error while creating account.");
+        } finally {
+          setLoading(btn, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
