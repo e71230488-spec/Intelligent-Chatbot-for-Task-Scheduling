@@ -2,6 +2,9 @@
 
 **IntelliMate AI** is a full-stack, intelligent daily productivity and study companion built with **FastAPI**, **SQLAlchemy 2.0**, **scikit-learn**, an **OpenAI-compatible async LLM engine**, and a responsive **Bootstrap 5.3** workspace with **RAG-Lite document retrieval** and **Web Speech API** voice interaction.
 
+> **Live Web App (GitHub Pages):** [https://e71230488-spec.github.io/Intelligent-Chatbot-for-Task-Scheduling/](https://e71230488-spec.github.io/Intelligent-Chatbot-for-Task-Scheduling/)  
+> Runs directly in your browser (with built-in task scheduling, calendar, alarms, study notes RAG, and voice call), and optionally connects to a custom FastAPI backend URL or browser-local OpenAI/Groq API key in **Settings**.
+
 ---
 
 ## 1. Project Overview & Technology Stack Justification

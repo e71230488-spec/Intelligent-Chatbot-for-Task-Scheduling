@@ -59,8 +59,12 @@
     activeDetailDoc: null,
   };
 
+  const rt = window.IntelliMateRuntime;
+  const loginUrl = rt ? rt.getLoginUrl() : "/login";
+  const runtimeFetch = rt ? rt.fetch : window.fetch.bind(window);
+
   if (!localStorage.getItem(TOKEN_KEY)) {
-    window.location.href = "/login";
+    window.location.href = loginUrl;
     return;
   }
 
@@ -217,6 +221,14 @@
     docDetailBody: document.getElementById("docDetailBody"),
     docDetailSpeakBtn: document.getElementById("docDetailSpeakBtn"),
     docDetailQuizBtn: document.getElementById("docDetailQuizBtn"),
+    runtimeModeBadge: document.getElementById("runtimeModeBadge"),
+    connectionSettingsForm: document.getElementById("connectionSettingsForm"),
+    settingsBackendUrl: document.getElementById("settingsBackendUrl"),
+    settingsLlmBaseUrl: document.getElementById("settingsLlmBaseUrl"),
+    settingsLlmModel: document.getElementById("settingsLlmModel"),
+    settingsLlmApiKey: document.getElementById("settingsLlmApiKey"),
+    resetDemoDataBtn: document.getElementById("resetDemoDataBtn"),
+    connectionSaveStatus: document.getElementById("connectionSaveStatus"),
   };
 
   const editTaskModal = window.bootstrap && els.editTaskModalEl
@@ -238,10 +250,10 @@
       headers.set("Content-Type", "application/json");
     }
 
-    const response = await fetch(url, { ...options, headers });
+    const response = await runtimeFetch(url, { ...options, headers });
     if (response.status === 401) {
       localStorage.removeItem(TOKEN_KEY);
-      window.location.href = "/login";
+      window.location.href = loginUrl;
       throw new Error("Unauthorized");
     }
     return response;
@@ -2228,7 +2240,7 @@
     stopSpeaking();
     stopAlarmLoop();
     localStorage.removeItem(TOKEN_KEY);
-    window.location.href = "/login";
+    window.location.href = loginUrl;
   });
 
   async function loadDocuments() {
@@ -2244,6 +2256,7 @@
       state.documents.forEach((d) => state.selectedDocIds.add(d.id));
     }
     renderDocuments();
+    renderDashboardView();
     renderAnalyticsView();
   }
 
@@ -2418,8 +2431,54 @@
     els.uploadStatus.classList.remove("d-none");
   }
 
+  function initConnectionSettings() {
+    if (!rt) return;
+    const info = rt.getModeInfo();
+    const llm = rt.getLlmConfig();
+    if (els.runtimeModeBadge) els.runtimeModeBadge.textContent = info.label;
+    if (els.settingsBackendUrl) els.settingsBackendUrl.value = info.backendUrl || "";
+    if (els.settingsLlmBaseUrl) els.settingsLlmBaseUrl.value = llm.baseUrl || "https://api.openai.com/v1";
+    if (els.settingsLlmModel) els.settingsLlmModel.value = llm.model || "gpt-4o-mini";
+    if (els.settingsLlmApiKey) els.settingsLlmApiKey.value = llm.apiKey || "";
+
+    if (els.connectionSettingsForm) {
+      els.connectionSettingsForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        rt.saveConnectionSettings({
+          backendUrl: els.settingsBackendUrl?.value || "",
+          llmBaseUrl: els.settingsLlmBaseUrl?.value || "",
+          llmModel: els.settingsLlmModel?.value || "",
+          llmApiKey: els.settingsLlmApiKey?.value || "",
+        });
+        const updated = rt.getModeInfo();
+        if (els.runtimeModeBadge) els.runtimeModeBadge.textContent = updated.label;
+        if (els.connectionSaveStatus) {
+          els.connectionSaveStatus.className = "small text-success";
+          els.connectionSaveStatus.textContent = "Saved! Reloading workspace if backend changed...";
+          els.connectionSaveStatus.classList.remove("d-none");
+        }
+        if (updated.backendUrl !== info.backendUrl) {
+          setTimeout(() => window.location.reload(), 600);
+        }
+      });
+    }
+
+    if (els.resetDemoDataBtn) {
+      els.resetDemoDataBtn.addEventListener("click", async () => {
+        rt.resetDemoData();
+        await Promise.all([loadConversations(), loadTasks(), loadDocuments()]);
+        if (els.connectionSaveStatus) {
+          els.connectionSaveStatus.className = "small text-info";
+          els.connectionSaveStatus.textContent = "Local demo tasks, notes, and chat reset.";
+          els.connectionSaveStatus.classList.remove("d-none");
+        }
+      });
+    }
+  }
+
   // Bootstrap initial workspace
   (async function init() {
+    initConnectionSettings();
     if (window.innerWidth < 1360 && !isMobile()) {
       els.rightDrawer.classList.add("collapsed");
     }

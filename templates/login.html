@@ -139,6 +139,16 @@
             </li>
           </ul>
 
+          <div id="liveWebBanner" class="d-none mb-3 p-2 rounded-3 small" style="background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25);">
+            <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+              <div>
+                <span class="fw-semibold" style="color: #22D3EE;"><i class="bi bi-globe2 me-1"></i>Live Web Mode</span>
+                <div class="text-secondary" style="font-size: 0.78rem;">Sign in with <code>demo</code> / <code>demo123</code>, register locally, or launch instantly.</div>
+              </div>
+              <button type="button" id="launchDemoBtn" class="btn btn-sm btn-outline-info">Launch Demo</button>
+            </div>
+          </div>
+
           <div id="authAlert" class="alert d-none py-2 small" role="alert"></div>
 
           <div class="tab-content">
@@ -248,14 +258,27 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/web-runtime.js"></script>
   <script>
     (() => {
       const TOKEN_KEY = "intellimate_token";
       const THEME_KEY = "intellimate_theme_v3";
+      const rt = window.IntelliMateRuntime;
+      const runtimeFetch = rt ? rt.fetch : window.fetch.bind(window);
+      const homeUrl = rt ? rt.getHomeUrl() : "/";
 
       if (localStorage.getItem(TOKEN_KEY)) {
-        window.location.href = "/";
+        window.location.href = homeUrl;
         return;
+      }
+
+      const liveBanner = document.getElementById("liveWebBanner");
+      const launchDemoBtn = document.getElementById("launchDemoBtn");
+      if (rt && rt.isStandaloneMode() && liveBanner) {
+        liveBanner.classList.remove("d-none");
+      }
+      if (launchDemoBtn && rt) {
+        launchDemoBtn.addEventListener("click", () => rt.demoLogin());
       }
 
       const htmlEl = document.documentElement;
@@ -324,7 +347,7 @@
             username: document.getElementById("loginUsername").value.trim(),
             password: document.getElementById("loginPassword").value,
           });
-          const res = await fetch("/api/auth/login", {
+          const res = await runtimeFetch("/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body,
@@ -335,7 +358,7 @@
             return;
           }
           localStorage.setItem(TOKEN_KEY, data.access_token);
-          window.location.href = "/";
+          window.location.href = homeUrl;
         } catch (err) {
           showAlert("Network error. Please verify the server is running.");
         } finally {
@@ -357,7 +380,7 @@
         const username = document.getElementById("regUsername").value.trim();
         const password = document.getElementById("regPassword").value;
         try {
-          const res = await fetch("/api/auth/register", {
+          const res = await runtimeFetch("/api/auth/register", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -374,7 +397,7 @@
           }
 
           const loginBody = new URLSearchParams({ username, password });
-          const loginRes = await fetch("/api/auth/login", {
+          const loginRes = await runtimeFetch("/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: loginBody,
@@ -382,7 +405,7 @@
           const loginData = await loginRes.json();
           if (loginRes.ok && loginData.access_token) {
             localStorage.setItem(TOKEN_KEY, loginData.access_token);
-            window.location.href = "/";
+            window.location.href = homeUrl;
           } else {
             showAlert("Account created! Please sign in.", "success");
             document.getElementById("login-tab").click();

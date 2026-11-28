@@ -618,7 +618,7 @@
             </div>
 
             <div class="col-lg-6">
-              <div class="im-card p-3">
+              <div class="im-card p-3 mb-3">
                 <h2 class="h6 mb-3">Alarms &amp; Voice Call</h2>
                 <div class="d-flex align-items-center justify-content-between mb-3 pb-3" style="border-bottom: 1px solid var(--im-border);">
                   <div>
@@ -634,6 +634,41 @@
                   </div>
                   <button id="settingsNotifyPermBtn" type="button" class="im-btn-outline">Enable</button>
                 </div>
+              </div>
+
+              <div class="im-card p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <h2 class="h6 mb-0">Live Web &amp; AI Connection</h2>
+                  <span id="runtimeModeBadge" class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">Detecting...</span>
+                </div>
+                <p class="text-secondary mb-3" style="font-size: 0.78rem;">
+                  On GitHub Pages, IntelliMate runs directly in your browser. Optionally connect an OpenAI/Groq API key (stored locally in your browser) or your own FastAPI server URL.
+                </p>
+                <form id="connectionSettingsForm" class="d-flex flex-column gap-2">
+                  <div>
+                    <label for="settingsBackendUrl" class="form-label small mb-1">Custom FastAPI Backend URL (Optional)</label>
+                    <input type="url" id="settingsBackendUrl" class="form-control form-control-sm" placeholder="https://your-api.onrender.com" />
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-7">
+                      <label for="settingsLlmBaseUrl" class="form-label small mb-1">LLM Base URL</label>
+                      <input type="url" id="settingsLlmBaseUrl" class="form-control form-control-sm" placeholder="https://api.groq.com/openai/v1" />
+                    </div>
+                    <div class="col-5">
+                      <label for="settingsLlmModel" class="form-label small mb-1">Model</label>
+                      <input type="text" id="settingsLlmModel" class="form-control form-control-sm" placeholder="llama-3.3-70b-versatile" />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="settingsLlmApiKey" class="form-label small mb-1">Browser LLM API Key (Optional, local only)</label>
+                    <input type="password" id="settingsLlmApiKey" class="form-control form-control-sm" placeholder="sk-... or gsk_..." autocomplete="off" />
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between gap-2 pt-1 flex-wrap">
+                    <button type="submit" class="btn btn-purple-gradient btn-sm">Save Connection</button>
+                    <button type="button" id="resetDemoDataBtn" class="im-btn-outline btn-sm">Reset Local Demo Data</button>
+                  </div>
+                  <div id="connectionSaveStatus" class="small d-none"></div>
+                </form>
               </div>
             </div>
           </div>
@@ -800,6 +835,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js"></script>
+  <script src="/static/js/web-runtime.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>
